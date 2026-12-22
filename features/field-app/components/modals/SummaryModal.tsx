@@ -64,7 +64,7 @@ export function SummaryModal({ state, view, session, catalog, operator, gps, gps
         {state.fase === "pre" ? "Preoperacional" : "Postoperacional"} · {session.maq.nombre} · Turno {session.turno}
       </ModalSub>
 
-      <div className={cn("my-2.5 inline-block rounded-[11px] px-3.5 py-2 text-[11px] font-extrabold tracking-[.06em]", VERDICT_STYLES[verdict ?? "none"])}>
+      <div className={cn("my-2.5 inline-block rounded-md px-3.5 py-2 text-[11px] font-bold tracking-[.08em]", VERDICT_STYLES[verdict ?? "none"])}>
         {verdict ? VERDICT_TEXT[verdict] : "—"}
       </div>
 
@@ -85,7 +85,7 @@ export function SummaryModal({ state, view, session, catalog, operator, gps, gps
 
       {!gps && (
         // no bloquea: en el frente puede no haber señal y la inspección igual tiene que salir
-        <div className="mt-2 rounded-xl border border-warn-line bg-warn-soft px-3 py-2 text-[11.5px] leading-[1.4] font-medium text-warn-ink">
+        <div className="mt-2 rounded-md border border-warn-line bg-warn-soft px-3 py-2 text-[11.5px] leading-[1.4] font-medium text-warn-ink">
           ⚠ Sin ubicación GPS: la inspección se enviará sin posición y no aparecerá en el mapa.{" "}
           {gpsIssue ?? "Buscando señal…"}
         </div>
@@ -113,7 +113,7 @@ export function SummaryModal({ state, view, session, catalog, operator, gps, gps
         <button
           type="button"
           onClick={() => pad.current?.clear()}
-          className="mt-2 min-h-[46px] cursor-pointer rounded-[11px] border border-line bg-panel px-[18px] text-xs font-semibold text-muted active:bg-subtle"
+          className="mt-2 min-h-[46px] cursor-pointer rounded-md border border-line bg-panel px-[18px] text-xs font-semibold text-muted active:bg-subtle"
         >
           Borrar firma
         </button>
@@ -123,7 +123,7 @@ export function SummaryModal({ state, view, session, catalog, operator, gps, gps
         <Button onClick={onBack} disabled={busy}>
           Volver
         </Button>
-        <Button variant="primary" onClick={send} disabled={busy}>
+        <Button variant="send" onClick={send} disabled={busy}>
           Enviar
         </Button>
       </ModalActions>

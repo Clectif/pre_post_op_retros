@@ -38,14 +38,14 @@ export function BottomBar({ view, weekly, onSend }: BottomBarProps) {
           />
         </div>
       </div>
-      <div className={cn("rounded-xl px-4 py-[9px] text-xs font-extrabold tracking-[.06em] whitespace-nowrap", VERDICT_STYLES[verdict ?? "none"])}>
+      <div className={cn("rounded-md px-4 py-[9px] text-xs font-bold tracking-[.08em] whitespace-nowrap", VERDICT_STYLES[verdict ?? "none"])}>
         {verdict ? VERDICT_TEXT[verdict] : "SIN EVALUAR"}
       </div>
       <button
         type="button"
         disabled={done < total || total === 0}
         onClick={onSend}
-        className="min-h-[52px] cursor-pointer rounded-[14px] bg-accent px-[30px] text-sm font-bold whitespace-nowrap text-white shadow-primary disabled:bg-line disabled:text-muted disabled:shadow-none max-sm:flex-1 max-sm:px-4"
+        className="min-h-[52px] cursor-pointer rounded-md bg-naranja px-[30px] text-sm font-bold whitespace-nowrap text-accent shadow-primary disabled:bg-line disabled:text-muted disabled:shadow-none max-sm:flex-1 max-sm:px-4"
       >
         Firmar y enviar
       </button>

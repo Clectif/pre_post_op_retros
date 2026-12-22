@@ -22,7 +22,7 @@ interface ExtractionPanelProps {
 }
 
 const CIRCLE_BUTTON =
-  "size-[74px] shrink-0 cursor-pointer rounded-[20px] border border-line bg-field text-[32px] font-semibold text-ink active:bg-accent-soft active:text-accent short:size-16 short:text-[28px] phone-h:size-14";
+  "size-[74px] shrink-0 cursor-pointer rounded-lg border border-line bg-field text-[32px] font-semibold text-ink active:bg-accent-soft active:text-accent short:size-16 short:text-[28px] phone-h:size-14";
 
 /**
  * Material elegido, contador de baldes, volumen y botón de registrar. El contenido se desplaza
@@ -31,13 +31,13 @@ const CIRCLE_BUTTON =
 export function ExtractionPanel(p: ExtractionPanelProps) {
   const m3 = (p.buckets * p.bucketCapacity).toFixed(1);
   return (
-    <div className="flex min-h-0 flex-col rounded-[22px] border border-line bg-panel shadow-card max-lg:w-full max-lg:max-w-[520px] max-lg:self-center lg:w-[330px] lg:max-[1180px]:w-[300px]">
+    <div className="flex min-h-0 flex-col rounded-lg border border-line bg-glass shadow-card max-lg:w-full max-lg:max-w-[520px] max-lg:self-center lg:w-[330px] lg:max-[1180px]:w-[300px]">
       <div className="min-h-0 flex-1 overflow-auto px-[18px] pt-[18px] [-webkit-overflow-scrolling:touch] max-sm:px-3.5 max-sm:pt-3.5">
         {/* teléfono acostado: sin rótulo y con nombre y tamaño en una línea, para que el contador quepa a la vista */}
         <div className="text-[11px] font-semibold tracking-[.16em] text-muted uppercase phone-h:hidden">Material extraído</div>
         <div className="phone-h:flex phone-h:items-center phone-h:gap-2.5">
-          <div className="mt-1.5 text-[23px] leading-[1.1] font-semibold text-accent phone-h:mt-0 phone-h:text-[19px]">{p.stage.n}</div>
-          <div className="mt-[9px] inline-block rounded-full bg-[#efe7d6] px-3 py-[5px] text-xs font-semibold text-[#46402c] phone-h:mt-0 phone-h:shrink-0">
+          <div className="mt-1.5 font-title text-[26px] leading-[1.15] tracking-[.03em] text-accent uppercase phone-h:mt-0 phone-h:text-[19px]">{p.stage.n}</div>
+          <div className="mt-[9px] inline-block rounded border border-[#e6d9c3] bg-[#f4efe6] px-2.5 py-1 text-xs font-bold text-[#7d4c20] phone-h:mt-0 phone-h:shrink-0">
             {p.stage.mm}
           </div>
         </div>
@@ -49,7 +49,7 @@ export function ExtractionPanel(p: ExtractionPanelProps) {
             −
           </button>
           <div className="flex-1 text-center">
-            <b className="block text-[44px] leading-none font-semibold tabular-nums short:text-[36px]">{p.buckets}</b>
+            <b className="block font-title text-[48px] leading-none font-normal text-accent tabular-nums short:text-[36px]">{p.buckets}</b>
             <span className="text-[10.5px] font-semibold tracking-[.16em] text-muted uppercase">Baldes</span>
           </div>
           <button type="button" aria-label="Agregar un balde" onClick={p.onIncrement} className={CIRCLE_BUTTON}>
@@ -67,7 +67,7 @@ export function ExtractionPanel(p: ExtractionPanelProps) {
               key={q.label}
               type="button"
               onClick={() => p.onQuickAdd(q.amount)}
-              className={`min-h-12 flex-1 cursor-pointer rounded-[13px] border bg-field text-[13px] font-bold active:bg-subtle ${q.tone}`}
+              className={`min-h-12 flex-1 cursor-pointer rounded-md border bg-field text-[13px] font-bold active:bg-subtle ${q.tone}`}
             >
               {q.label}
             </button>
@@ -80,7 +80,7 @@ export function ExtractionPanel(p: ExtractionPanelProps) {
           type="button"
           disabled={p.buckets <= 0 || p.registering}
           onClick={p.onRegister}
-          className="min-h-16 w-full cursor-pointer rounded-2xl bg-accent text-base font-bold text-white shadow-primary disabled:bg-line disabled:text-muted disabled:shadow-none short:min-h-14 phone-h:min-h-12"
+          className="min-h-16 w-full cursor-pointer rounded-md bg-naranja text-base font-bold text-accent shadow-primary disabled:bg-line disabled:text-muted disabled:shadow-none short:min-h-14 phone-h:min-h-12"
         >
           Registrar extracción
         </button>

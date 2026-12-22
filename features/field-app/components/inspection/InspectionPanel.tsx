@@ -20,13 +20,13 @@ export function InspectionPanel({ state, view, now, onMark, onOpenFailure, onOpe
   const warnings = isReadings ? inspectionWarnings(state, now) : [];
 
   return (
-    <div className="flex min-h-0 flex-col rounded-[22px] border border-line bg-panel shadow-card max-lg:flex-1 lg:w-[430px] lg:max-[1180px]:w-[360px]">
+    <div className="flex min-h-0 flex-col rounded-lg border border-line bg-glass shadow-card max-lg:flex-1 lg:w-[430px] lg:max-[1180px]:w-[360px]">
       {/* apilado y con poca altura, el chip elegido ya nombra la sección: el encabezado se cede a los ítems */}
       <div className="border-b border-line px-[18px] pt-3.5 pb-2.5 max-sm:px-3.5 max-sm:pt-3 max-sm:pb-2 max-lg:short:hidden">
-        <div className="text-[11px] font-semibold tracking-[.16em] text-accent uppercase">
+        <div className="text-[11px] font-bold tracking-[.12em] text-muted uppercase">
           {state.fase === "pre" ? "Preoperacional" : "Postoperacional"}
         </div>
-        <h2 className="mt-[5px] text-[19px] font-semibold tracking-[-.01em] max-sm:text-[17px]">{section?.nombre ?? "—"}</h2>
+        <h2 className="mt-[5px] font-title text-[22px] leading-[1.15] tracking-[.03em] text-accent uppercase max-sm:text-[19px]">{section?.nombre ?? "—"}</h2>
         <p className="mt-1 text-xs leading-[1.35] text-muted">{section?.desc}</p>
       </div>
 
@@ -37,7 +37,7 @@ export function InspectionPanel({ state, view, now, onMark, onOpenFailure, onOpe
               <ReadingRow key={l.k} reading={l} value={state.lect[l.k]} onOpen={() => onOpenReading(l)} />
             ))}
             {warnings.length > 0 && (
-              <div className="mt-2 rounded-xl border border-warn-line bg-warn-soft px-3 py-2 text-[11.5px] leading-[1.4] font-medium text-warn-ink">
+              <div className="mt-2 rounded-md border border-warn-line bg-warn-soft px-3 py-2 text-[11.5px] leading-[1.4] font-medium text-warn-ink">
                 ⚠ {warnings.join(" · ")}
               </div>
             )}

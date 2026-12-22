@@ -1,44 +1,51 @@
 @import "tailwindcss";
 
-/* Paleta y sombras de la app de campo (tablet). Se usan como bg-panel, text-muted, border-line, shadow-card… */
-/* Los colores con texto blanco encima (accent, ok, bad, na) y el texto muted cumplen contraste 4.5:1: la tablet se lee al sol. */
+/* Marca Arenera Hato Viejo (manual RBHatoviejo), la misma de trituracion y operaciones:
+   azul petróleo #0c3246 · naranja #ff8000 · verde #87b441 · café #a0642f. Titulares: Anton · Texto: Helvetica. */
+/* Se usan como bg-panel, text-muted, border-line, shadow-card… Los paneles sobre la escena 3D usan bg-glass (blanco translúcido). */
+/* Los textos cumplen contraste 4.5:1 porque la tablet se lee al sol: sobre naranja va texto azul, no blanco. */
 @theme {
-  --color-canvas: #eef0f3;
+  --color-canvas: #f5f4f1;
   --color-panel: #ffffff;
-  --color-field: #f8f9fb;
-  --color-subtle: #f1f3f6;
-  --color-line: #dde1e7;
-  --color-ink: #1c1f24;
-  --color-muted: #626b78;
+  --color-glass: rgba(255, 255, 255, 0.9);
+  --color-field: #ffffff;
+  --color-subtle: #f3f6f8;
+  --color-line: #e4e1da;
+  --color-ink: #17242c;
+  --color-muted: #626c73;
 
-  --color-accent: #2459e0;
-  --color-accent-soft: #e9efff;
-  --color-accent-line: #c3d3fb;
+  --color-naranja: #ff8000;
+  --color-verde: #87b441;
+  --color-cafe: #a0642f;
 
-  --color-ok: #0c8558;
-  --color-ok-soft: #e4f5ec;
-  --color-ok-line: #b4e0c9;
-  --color-ok-ink: #0a6644;
+  --color-accent: #0c3246;
+  --color-accent-soft: #e8eef2;
+  --color-accent-line: #cbd8e0;
 
-  --color-bad: #d4352f;
-  --color-bad-soft: #fdecea;
-  --color-bad-line: #f5c6c2;
-  --color-bad-ink: #a32621;
+  --color-ok: #4f7a1c;
+  --color-ok-soft: #eff6e5;
+  --color-ok-line: #cfe3b4;
+  --color-ok-ink: #42681a;
 
-  --color-warn: #d98b00;
-  --color-warn-soft: #fdf3df;
-  --color-warn-line: #f1d9a6;
-  --color-warn-ink: #8a5a00;
+  --color-bad: #b8322a;
+  --color-bad-soft: #fbecea;
+  --color-bad-line: #f0c4c0;
+  --color-bad-ink: #9c2821;
 
-  --color-na: #6b7684;
-  --color-disabled: #c5ccd5;
+  --color-warn: #ff8000;
+  --color-warn-soft: #fff3e6;
+  --color-warn-line: #f6d3ad;
+  --color-warn-ink: #944a00;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-na: #66717c;
+  --color-disabled: #c9cfd3;
 
-  --shadow-pill: 0 1px 2px rgba(20, 30, 50, 0.05), 0 2px 10px rgba(20, 30, 50, 0.04);
-  --shadow-card: 0 1px 2px rgba(20, 30, 50, 0.04), 0 8px 28px rgba(20, 30, 50, 0.08);
-  --shadow-primary: 0 4px 14px rgba(36, 89, 224, 0.3);
-  --shadow-modal: 0 24px 60px rgba(10, 15, 25, 0.28);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --shadow-pill: 0 1px 2px rgba(12, 50, 70, 0.06), 0 1px 3px rgba(12, 50, 70, 0.04);
+  --shadow-card: 0 1px 2px rgba(12, 50, 70, 0.06), 0 8px 28px rgba(12, 50, 70, 0.1);
+  --shadow-primary: 0 1px 3px rgba(12, 50, 70, 0.22);
+  --shadow-modal: 0 24px 64px rgba(12, 50, 70, 0.32);
 
   --animate-fade-in: fade-in 0.16s ease-out;
   --animate-modal-in: modal-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -54,6 +61,11 @@
       transform: translateY(10px) scale(0.98);
     }
   }
+}
+
+/* next/font define --font-anton en <html> (ver app/layout.tsx) */
+@theme inline {
+  --font-title: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
 }
 
 /* Pantallas bajas (tablet en horizontal con barra del navegador): modales y paneles más compactos. */
@@ -87,7 +99,7 @@ body {
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-naranja);
     outline-offset: 2px;
   }
   ::placeholder {

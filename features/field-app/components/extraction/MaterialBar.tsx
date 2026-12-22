@@ -13,8 +13,8 @@ export function MaterialBar({ selected, onSelect }: { selected: number; onSelect
             type="button"
             onClick={() => onSelect(i)}
             className={cn(
-              "flex min-h-[68px] flex-[1_0_124px] cursor-pointer max-sm:min-h-[60px] max-sm:flex-[1_0_104px] phone-h:min-h-14 flex-col items-center justify-center gap-[3px] rounded-2xl border px-2 py-1.5",
-              on ? "border-accent bg-accent-soft ring-3 ring-accent/15" : "border-line bg-field active:bg-subtle",
+              "flex min-h-[68px] flex-[1_0_124px] cursor-pointer max-sm:min-h-[60px] max-sm:flex-[1_0_104px] phone-h:min-h-14 flex-col items-center justify-center gap-[3px] rounded-md border px-2 py-1.5",
+              on ? "border-accent bg-accent-soft shadow-[inset_0_-3px_0_var(--color-naranja)]" : "border-line bg-field active:bg-subtle",
             )}
           >
             <i className="mb-0.5 block h-2.5 w-7 rounded-full ring-1 ring-black/10" style={{ background: st.c }} />

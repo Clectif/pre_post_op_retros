@@ -13,15 +13,15 @@ interface PillProps {
 }
 
 const BASE =
-  "flex min-h-[50px] items-center gap-2 rounded-[14px] border px-4 text-[13px] font-semibold whitespace-nowrap " +
+  "flex min-h-[50px] items-center gap-2 rounded-md border px-3.5 text-[13px] font-semibold whitespace-nowrap " +
   "max-[1340px]:min-h-[46px] max-[1340px]:min-w-[58px] max-[1340px]:justify-center max-[1340px]:px-3 max-[1340px]:text-[12.5px]";
 
-/** Cápsula de la barra superior: tocable si recibe onClick (tarjeta con flecha), de solo lectura si no (plana). */
+/** Cápsula de la barra superior (sobre azul): tocable si recibe onClick (tarjeta con flecha), de solo lectura si no (plana). */
 export function Pill({ label, children, onClick, title, className, valueClassName }: PillProps) {
   const content = (
     <>
       {label && (
-        <small className="text-[10px] font-semibold tracking-[.14em] text-muted uppercase max-[1340px]:hidden">{label}</small>
+        <small className="text-[10px] font-semibold tracking-[.14em] text-white/60 uppercase max-[1340px]:hidden">{label}</small>
       )}
       <span className={cn("max-[1340px]:max-w-24 max-[1340px]:truncate", valueClassName)}>{children}</span>
     </>
@@ -31,15 +31,15 @@ export function Pill({ label, children, onClick, title, className, valueClassNam
       type="button"
       onClick={onClick}
       title={title}
-      className={cn(BASE, "cursor-pointer border-line bg-panel shadow-pill active:bg-subtle", className)}
+      className={cn(BASE, "cursor-pointer border-white/22 bg-white/7 active:bg-white/15", className)}
     >
       {content}
-      <span aria-hidden className="text-[10px] text-muted max-[1340px]:hidden">
+      <span aria-hidden className="text-[10px] text-white/60 max-[1340px]:hidden">
         ▾
       </span>
     </button>
   ) : (
-    <div title={title} className={cn(BASE, "border-transparent bg-panel/55", className)}>
+    <div title={title} className={cn(BASE, "border-transparent", className)}>
       {content}
     </div>
   );

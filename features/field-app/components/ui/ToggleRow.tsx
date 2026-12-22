@@ -11,7 +11,7 @@ export function ToggleRow({ label, checked, onChange }: ToggleRowProps) {
   return (
     <label
       className={cn(
-        "mt-[9px] flex min-h-[54px] cursor-pointer items-center justify-between gap-3 rounded-[13px] border px-3.5 py-3 text-[13px] leading-[1.25] font-semibold",
+        "mt-[9px] flex min-h-[54px] cursor-pointer items-center justify-between gap-3 rounded-md border px-3.5 py-3 text-[13px] leading-[1.25] font-semibold",
         "transition-colors duration-150",
         checked ? "border-accent bg-accent-soft" : "border-line bg-field",
       )}

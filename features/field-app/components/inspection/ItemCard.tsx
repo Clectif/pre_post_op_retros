@@ -32,7 +32,7 @@ export function ItemCard({ item, response, onMark, onEditFailure }: ItemCardProp
   return (
     <div
       className={cn(
-        "mt-2 rounded-[15px] border px-3 py-[11px] transition-colors duration-200",
+        "mt-2 rounded-md border px-3 py-[11px] transition-colors duration-200",
         response ? CARD_BY_STATE[response.estado] : "border-line bg-field",
       )}
     >
@@ -43,7 +43,7 @@ export function ItemCard({ item, response, onMark, onEditFailure }: ItemCardProp
           {item.frec === "S" && <span className="ml-1.5 text-[9px] font-bold tracking-[.04em] whitespace-nowrap text-muted/80">SEMANAL</span>}
         </div>
         <div className="flex-1 text-[13px] leading-[1.3] font-medium">{item.txt}</div>
-        <div className={cn("shrink-0 rounded-full px-[7px] py-[3px] text-[9px] font-extrabold tracking-[.06em]", CRIT_STYLES[item.crit])}>
+        <div className={cn("shrink-0 rounded px-[7px] py-[3px] text-[9px] font-extrabold tracking-[.06em]", CRIT_STYLES[item.crit])}>
           {item.crit}
         </div>
       </div>
@@ -56,7 +56,7 @@ export function ItemCard({ item, response, onMark, onEditFailure }: ItemCardProp
             disabled={b.estado === "na" && !item.na}
             onClick={() => onMark(b.estado)}
             className={cn(
-              "min-h-12 flex-1 cursor-pointer rounded-xl border p-0 text-[13px] font-bold tracking-[.04em] disabled:opacity-35",
+              "min-h-12 flex-1 cursor-pointer rounded-md border p-0 text-[13px] font-bold tracking-[.04em] disabled:opacity-35",
               response?.estado === b.estado ? b.selected : cn("bg-panel", b.idle),
             )}
           >
@@ -72,7 +72,7 @@ export function ItemCard({ item, response, onMark, onEditFailure }: ItemCardProp
           <button
             type="button"
             onClick={onEditFailure}
-            className="ml-auto min-h-9 shrink-0 cursor-pointer rounded-[9px] border border-bad-line bg-panel px-3.5 py-2 text-[11.5px] font-semibold text-bad-ink"
+            className="ml-auto min-h-9 shrink-0 cursor-pointer rounded-md border border-bad-line bg-panel px-3.5 py-2 text-[11.5px] font-semibold text-bad-ink"
           >
             Editar
           </button>

@@ -38,7 +38,7 @@ export function OptionList<V extends string>({ options, value, onPick, className
             data-on={on}
             onClick={() => onPick(o.value)}
             className={cn(
-              "mt-2 flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border px-4 text-left text-sm font-semibold short:min-h-[52px]",
+              "mt-2 flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-md border px-4 text-left text-sm font-semibold short:min-h-[52px]",
               on
                 ? "border-accent bg-accent-soft text-accent after:text-lg after:font-bold after:content-['✓']"
                 : "border-line bg-field active:bg-subtle",
@@ -58,7 +58,7 @@ export function OptionList<V extends string>({ options, value, onPick, className
 /** Opción deshabilitada que explica por qué no hay nada que elegir. */
 export function EmptyOption({ children }: { children: string }) {
   return (
-    <div className="mt-2 flex min-h-14 items-center rounded-[14px] border border-line bg-field px-4 text-sm font-semibold opacity-55">
+    <div className="mt-2 flex min-h-14 items-center rounded-md border border-line bg-field px-4 text-sm font-semibold opacity-55">
       {children}
     </div>
   );

@@ -135,12 +135,6 @@ function FieldShell() {
 
   return (
     <div className="fixed inset-0 flex flex-col bg-canvas text-ink select-none [-webkit-tap-highlight-color:transparent] touch-manipulation">
-      {/* retícula de fondo */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 bg-[repeating-linear-gradient(90deg,transparent_0_119px,rgba(0,0,0,.035)_119px_120px)]"
-      />
-
       <TopBar
         tab={tab}
         onTabChange={changeTab}

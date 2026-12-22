@@ -32,7 +32,7 @@ const HOT_POS: Record<string, [number, number, number]> = {
   CIE: [-2.8, 3.6, -0.5],
 };
 
-const HOT_COLORS = { fail: "#d4352f", done: "#0c8558", selected: "#2459e0", idle: "#6b7684" } as const;
+const HOT_COLORS = { fail: "#b8322a", done: "#4f7a1c", selected: "#ff8000", idle: "#6b7684" } as const;
 
 interface MatData {
   baseColor: number;
@@ -83,13 +83,14 @@ function hotTexture(label: string, color: string, glyph: string): THREE.CanvasTe
   x.font = '600 52px -apple-system,Helvetica,Arial';
   x.textAlign = "center";
   x.textBaseline = "middle";
-  x.fillStyle = "#1c1f24";
+  x.fillStyle = "#17242c";
   x.fillText(glyph, 96, 100);
   x.font = '700 26px -apple-system,Helvetica,Arial';
   x.fillStyle = color;
   x.fillText(label, 96, 168);
   const t = new THREE.CanvasTexture(c);
   t.minFilter = THREE.LinearFilter;
+  t.encoding = THREE.sRGBEncoding; // sin esto el naranja y el verde de la marca salen lavados
   return t;
 }
 

@@ -23,7 +23,7 @@ export function CameraTools({ onZoomIn, onZoomOut, onReset, onNote }: CameraTool
           type="button"
           aria-label={t.label}
           onClick={handlers[t.key]}
-          className="flex size-12 cursor-pointer items-center justify-center rounded-[14px] border border-line bg-panel text-[19px] text-ink shadow-pill active:bg-subtle max-sm:size-11 max-sm:rounded-xl phone-h:size-11 phone-h:rounded-xl"
+          className="flex size-12 cursor-pointer items-center justify-center rounded-md border border-line bg-panel text-[19px] text-ink shadow-pill active:bg-subtle max-sm:size-11 max-sm:rounded-md phone-h:size-11 phone-h:rounded-md"
         >
           {t.icon}
         </button>

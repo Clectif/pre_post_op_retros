@@ -49,12 +49,12 @@ export function KeypadModal({ reading: l, current, validate, onSave, onCancel }:
       </ModalSub>
       <div
         className={cn(
-          "mt-2 mb-1.5 rounded-2xl border py-2 text-center text-[40px] leading-[1.2] font-semibold tabular-nums short:py-1 short:text-[32px]",
+          "mt-2 mb-1.5 rounded-md border py-2 text-center font-title text-[40px] leading-[1.2] tracking-[.02em] tabular-nums short:py-1 short:text-[32px]",
           error ? "border-bad-line bg-bad-soft text-bad-ink" : "border-line bg-subtle text-accent",
         )}
       >
         {buffer === "" ? "0" : buffer}
-        <small className="ml-1 text-base font-medium text-muted">{l.u}</small>
+        <small className="ml-1.5 font-sans text-base tracking-normal font-medium text-muted">{l.u}</small>
       </div>
       <div className={cn("min-h-4 text-center text-xs font-medium", error ? "text-bad-ink" : "text-muted")}>{error}</div>
       <div className="mt-3.5 grid grid-cols-3 gap-[9px]">
@@ -63,7 +63,7 @@ export function KeypadModal({ reading: l, current, validate, onSave, onCancel }:
             key={k}
             type="button"
             onClick={() => press(k)}
-            className="cursor-pointer rounded-[14px] border border-line bg-field py-4 text-[21px] font-semibold active:border-accent-line active:bg-accent-soft active:text-accent short:py-3"
+            className="cursor-pointer rounded-md border border-line bg-field py-4 text-[21px] font-semibold active:border-accent-line active:bg-accent-soft active:text-accent short:py-3"
           >
             {k}
           </button>

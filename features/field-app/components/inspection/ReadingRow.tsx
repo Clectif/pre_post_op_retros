@@ -15,7 +15,7 @@ export function ReadingRow({ reading: l, value, onOpen }: ReadingRowProps) {
       type="button"
       onClick={onOpen}
       className={cn(
-        "mt-2 flex w-full cursor-pointer items-center gap-2.5 rounded-[15px] border px-3 py-[11px] text-left",
+        "mt-2 flex w-full cursor-pointer items-center gap-2.5 rounded-md border px-3 py-[11px] text-left",
         missing ? "border-bad-line bg-bad-soft" : "border-line bg-field active:bg-subtle",
       )}
     >

@@ -112,11 +112,11 @@ export function FailureModal({ item, previous, onSave, onCancel }: FailureModalP
         type="button"
         onClick={() => fileInput.current?.click()}
         className={cn(
-          "min-h-16 w-full cursor-pointer rounded-[14px] border-[1.5px] border-dashed p-3.5 text-center text-[13px] font-semibold",
+          "min-h-16 w-full cursor-pointer rounded-md border-[1.5px] border-dashed p-3.5 text-center text-[13px] font-semibold",
           item.foto && !photoUrl ? "border-bad-line bg-bad-soft text-bad-ink" : "border-na/60 bg-field text-muted",
         )}
       >
-        {photoUrl ? <img src={photoUrl} alt="Evidencia" className="mx-auto block max-w-full rounded-[10px]" /> : "📷 Tocar para tomar la foto"}
+        {photoUrl ? <img src={photoUrl} alt="Evidencia" className="mx-auto block max-w-full rounded-md" /> : "📷 Tocar para tomar la foto"}
       </button>
       <input
         ref={fileInput}

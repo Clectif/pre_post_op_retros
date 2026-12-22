@@ -78,7 +78,7 @@ export function labelSprite(text: string): THREE.Sprite {
   x.font = "700 26px Helvetica,Arial";
   x.textAlign = "center";
   x.textBaseline = "middle";
-  x.fillStyle = "#1c1f24";
+  x.fillStyle = "#17242c";
   x.fillText(text, 128, 32);
   const tex = new THREE.CanvasTexture(c);
   tex.minFilter = THREE.LinearFilter;

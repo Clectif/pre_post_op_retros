@@ -30,7 +30,7 @@ export function SectionRail({ view, onSelect }: SectionRailProps) {
       ref={list}
       className={cn(
         "overflow-x-auto px-3 py-2 [-webkit-overflow-scrolling:touch] [scrollbar-width:none]",
-        "lg:min-h-0 lg:w-[252px] lg:overflow-y-auto lg:rounded-[20px] lg:border lg:border-line lg:bg-panel lg:p-3 lg:shadow-card lg:max-[1180px]:w-[212px]",
+        "lg:min-h-0 lg:w-[252px] lg:overflow-y-auto lg:rounded-lg lg:border lg:border-line lg:bg-glass lg:p-3 lg:shadow-card lg:max-[1180px]:w-[212px]",
       )}
     >
       <div className="mt-0.5 mb-2.5 hidden text-center text-[10px] font-semibold tracking-[.18em] text-muted uppercase lg:block">Sistemas</div>
@@ -45,11 +45,11 @@ export function SectionRail({ view, onSelect }: SectionRailProps) {
               data-on={on}
               onClick={() => onSelect(s.id)}
               className={cn(
-                "flex min-h-12 shrink-0 cursor-pointer items-center gap-2.5 rounded-[13px] border px-2.5 py-[9px] text-left",
-                on ? "border-accent-line bg-accent-soft" : "border-line bg-panel shadow-pill active:bg-subtle lg:border-transparent lg:shadow-none",
+                "flex min-h-12 shrink-0 cursor-pointer items-center gap-2.5 rounded-md border px-2.5 py-[9px] text-left",
+                on ? "border-accent-line bg-accent-soft shadow-[inset_3px_0_0_var(--color-naranja)]" : "border-line bg-panel shadow-pill active:bg-subtle lg:border-transparent lg:bg-transparent lg:shadow-none",
               )}
             >
-              <div className={cn("flex size-[30px] shrink-0 items-center justify-center rounded-[9px] text-[15px]", on ? "bg-white" : "bg-subtle")}>
+              <div className={cn("flex size-[30px] shrink-0 items-center justify-center rounded-md text-[15px]", on ? "bg-white" : "bg-subtle")}>
                 {s.ic}
               </div>
               <div className="min-w-0 flex-1">

@@ -91,7 +91,7 @@ export class ExtractionScene implements SceneController {
 
     this.ring = new THREE.Mesh(
       new THREE.RingGeometry(1.35, 1.6, 64),
-      new THREE.MeshBasicMaterial({ color: 0x2459e0, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: 0xff8000, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
     );
     this.ring.rotation.x = -Math.PI / 2;
     this.ring.position.y = 0.02;

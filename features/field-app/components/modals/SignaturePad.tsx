@@ -25,7 +25,7 @@ export function SignaturePad({ ref }: { ref: Ref<SignaturePadHandle> }) {
     g.scale(2, 2);
     g.lineWidth = 2.2;
     g.lineCap = "round";
-    g.strokeStyle = "#1c1f24";
+    g.strokeStyle = "#17242c";
     ctx.current = g;
   }, []);
 
@@ -49,7 +49,7 @@ export function SignaturePad({ ref }: { ref: Ref<SignaturePadHandle> }) {
     <canvas
       ref={canvas}
       aria-label="Firma del operario"
-      className="h-[120px] w-full touch-none rounded-[14px] border border-line bg-field short:h-[92px]"
+      className="h-[120px] w-full touch-none rounded-md border border-line bg-field short:h-[92px]"
       onPointerDown={(e) => {
         drawing.current = true;
         empty.current = false;

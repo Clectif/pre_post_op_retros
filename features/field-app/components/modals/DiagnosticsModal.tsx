@@ -17,7 +17,7 @@ function Row({ label, value, bad }: { label: string; value: string; bad?: boolea
 }
 
 const SMALL_BUTTON =
-  "min-h-[46px] cursor-pointer rounded-[11px] border px-[18px] text-xs font-semibold disabled:opacity-45";
+  "min-h-[46px] cursor-pointer rounded-md border px-[18px] text-xs font-semibold disabled:opacity-45";
 
 /** Un registro que el servidor rechazó: qué era, por qué, y qué hacer con él. */
 function RejectedRecord({ rec, onRetry, onDiscard }: { rec: RecordBase; onRetry: () => Promise<void>; onDiscard: () => Promise<void> }) {
@@ -37,7 +37,7 @@ function RejectedRecord({ rec, onRetry, onDiscard }: { rec: RecordBase; onRetry:
   };
 
   return (
-    <div className="mt-2 rounded-xl border border-bad-line bg-bad-soft px-3 py-2 text-bad-ink">
+    <div className="mt-2 rounded-md border border-bad-line bg-bad-soft px-3 py-2 text-bad-ink">
       <div className="text-[12.5px] font-semibold">
         {what} · {String(rec.maquina_id ?? "")} {when && <span className="font-normal">· {when}</span>}
       </div>

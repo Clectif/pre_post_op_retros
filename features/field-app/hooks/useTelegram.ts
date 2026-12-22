@@ -32,7 +32,7 @@ export function useTelegram() {
       const tg = window.Telegram?.WebApp;
       tg?.ready();
       tg?.expand();
-      if (tg?.isVersionAtLeast?.("6.1")) tg.setHeaderColor?.("#eef0f3"); // versiones anteriores solo avisan en consola
+      if (tg?.isVersionAtLeast?.("6.1")) tg.setHeaderColor?.("#0c3246"); // versiones anteriores solo avisan en consola
     } catch {
       /* fuera de Telegram no hay nada que preparar */
     }
